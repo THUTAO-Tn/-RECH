@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Huiyin Minecraft Server - 生存、建筑、冒险与社区展示">
+    <title>Huiyin Minecraft Server</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="/css/style.css?v=20260623">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-gradient"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+
+    <nav class="navbar glass">
+        <div class="nav-brand">
+            <span class="logo">⛏</span>
+            <span class="brand-name" id="navName">Huiyin Server</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link active">首页</a></li>
+            <li><a href="#intro" class="nav-link">介绍</a></li>
+            <li><a href="#players" class="nav-link">玩家</a></li>
+            <li><a href="#media" class="nav-link">媒体</a></li>
+            <li><a href="#projects" class="nav-link">开源</a></li>
+            <li><a href="#storage" class="nav-link">跳转</a></li>
+            <li><a href="#guestbook" class="nav-link">留言</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" title="切换主题" aria-label="切换主题">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu glass" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="#home" class="nav-link">首页</a></li>
+            <li><a href="#intro" class="nav-link">介绍</a></li>
+            <li><a href="#players" class="nav-link">玩家</a></li>
+            <li><a href="#media" class="nav-link">媒体</a></li>
+            <li><a href="#projects" class="nav-link">开源</a></li>
+            <li><a href="#storage" class="nav-link">跳转</a></li>
+            <li><a href="#guestbook" class="nav-link">留言</a></li>
+        </ul>
+    </div>
+
+    <section id="home" class="hero hero-minecraft">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="greeting animate-fade-in">欢迎来到</p>
+                <h1 class="name animate-slide-up" id="heroName">Huiyin Minecraft Server</h1>
+                <p class="title animate-slide-up-delay" id="heroTitle">生存、建筑、冒险、社区</p>
+                <p class="description animate-fade-in-delay" id="heroDesc">一个适合长期游玩的 Minecraft 服务器，保留原版节奏，也欢迎合作建造、活动和作品展示。</p>
+                <div class="hero-buttons animate-fade-in-delay-2">
+                    <a href="#intro" class="btn btn-primary glass-btn"><span>查看介绍</span><i class="fas fa-arrow-right"></i></a>
+                    <a href="#storage" class="btn btn-secondary glass-btn"><span>进入跳转</span><i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+            <div class="hero-media animate-float">
+                <div class="hero-media-frame glass">
+                    <img id="heroBanner" src="https://img.youtube.com/vi/MmB9b5njVbA/hqdefault.jpg" alt="服务器封面">
+                </div>
+            </div>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+        <div class="scroll-indicator">
+            <div class="mouse"><div class="wheel"></div></div>
+            <p>向下滑动</p>
+        </div>
+    </section>
+
+    <section id="intro" class="section section-open">
+        <div class="container">
+            <h2 class="section-title"><span class="title-icon">🏰</span><span id="introTitle">服务器介绍</span></h2>
+            <div class="intro-layout">
+                <div class="intro-copy glass animate-on-scroll" id="introCopy"></div>
+                <div class="intro-detail glass animate-on-scroll" id="introDetail"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="players" class="section section-open section-players">
+        <div class="container">
+            <h2 class="section-title"><span class="title-icon">🧑‍🤝‍🧑</span>玩家展示</h2>
+            <div class="players-grid" id="playersGrid"></div>
+        </div>
+    </section>
+
+    <section id="media" class="section section-open">
+        <div class="container">
+            <h2 class="section-title"><span class="title-icon">📷</span>宣传照片与视频墙</h2>
+            <div class="media-wall">
+                <div class="photo-grid" id="photoGrid"></div>
+                <div class="video-grid" id="videoGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section section-open">
+        <div class="container">
+            <h2 class="section-title"><span class="title-icon">📦</span>开源项目展示</h2>
+            <div class="projects-grid open-source" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <section id="storage" class="section section-open section-storage">
+        <div class="container">
+            <h2 class="section-title"><span class="title-icon">🧭</span>carpet-QWP-bot 跳转</h2>
+            <div class="storage-shell">
+                <aside class="storage-panel glass animate-on-scroll">
+                    <div class="storage-panel-head">
+                        <div>
+                            <p class="panel-kicker">外部入口</p>
+                            <h3>取货页面跳转</h3>
+                        </div>
+                        <span class="storage-status" id="storageStatus">待跳转</span>
+                    </div>
+                    <div class="storage-help">
+                        <p>点击按钮会跳转到独立取货页面，地址可在 <code>config.json</code> 里改。</p>
+                    </div>
+                    <a class="btn btn-primary submit-btn storage-jump-btn" id="storageJumpBtn" href="#" target="_blank" rel="noopener">
+                        <span>打开取货页面</span>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+                </aside>
+                <div class="storage-workspace">
+                    <div class="storage-actions glass animate-on-scroll">
+                        <div class="storage-search">
+                            <label>跳转说明</label>
+                            <input id="storageJumpHint" readonly>
+                        </div>
+                    </div>
+                    <div class="storage-grid glass animate-on-scroll" id="storageGrid">
+                        <div class="empty-state-inline">这里不再展示取货面板，只保留跳转入口。</div>
+                    </div>
+                </div>
+                <aside class="storage-result glass animate-on-scroll">
+                    <div class="storage-panel-head">
+                        <div>
+                            <p class="panel-kicker">配置</p>
+                            <h3>目标地址</h3>
+                        </div>
+                    </div>
+                    <div class="storage-result-list">
+                        <div class="storage-result-item">
+                            <strong id="storageTargetUrl">-</strong>
+                            <span>修改 `config.json` 中的 `storageJumpUrl` 即可。</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section id="guestbook" class="section section-open">
+        <div class="container">
+            <h2 class="section-title"><span class="title-icon">✉️</span>留言板</h2>
+            <div class="guestbook-layout">
+                <div class="guestbook-list glass animate-on-scroll" id="guestbookList"></div>
+                <form class="guestbook-form glass animate-on-scroll" id="guestbookForm">
+                    <div class="form-group">
+                        <textarea id="guestMessage" rows="5" required placeholder=" "></textarea>
+                        <label for="guestMessage">写下你的留言</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary glass-btn submit-btn">
+                        <span>提交留言</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer glass">
+        <div class="footer-content">
+            <div class="footer-brand"><span class="logo">⛏</span><span id="footerName">Huiyin Server</span></div>
+            <p class="copyright">© <span id="currentYear"></span> Huiyin Minecraft Server</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top glass" id="backToTop" title="回到顶部"><i class="fas fa-arrow-up"></i></button>
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="/js/data.js?v=20260623" defer></script>
+    <script src="/js/main.js?v=20260623" defer></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Huiyin Minecraft Server 后台控制台">
+    <title>控制台 - Huiyin Minecraft Server</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-bg"></div>
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-container glass">
+            <div class="login-header">
+                <span class="login-logo">⛏</span>
+                <h2>控制台登录</h2>
+                <p>请输入账号密码访问服务器后台</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="login-form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="loginUsername" placeholder="用户名" required autocomplete="username">
+                </div>
+                <div class="login-form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="密码" required autocomplete="current-password">
+                    <button type="button" class="toggle-password" id="togglePassword"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="login-error" id="loginError"></div>
+                <button type="submit" class="btn btn-primary login-btn"><i class="fas fa-sign-in-alt"></i><span>登录</span></button>
+            </form>
+            <div class="login-footer"><a href="../index.html"><i class="fas fa-home"></i> 返回首页</a></div>
+        </div>
+    </div>
+
+    <aside class="sidebar glass" id="sidebar">
+        <div class="sidebar-header"><span class="logo">⚙️</span><h2>服务器后台</h2></div>
+        <nav class="sidebar-nav">
+            <a href="#hero" class="nav-item active" data-section="hero"><i class="fas fa-star"></i><span>首屏</span></a>
+            <a href="#intro" class="nav-item" data-section="intro"><i class="fas fa-book"></i><span>介绍</span></a>
+            <a href="#players" class="nav-item" data-section="players"><i class="fas fa-users"></i><span>玩家</span></a>
+            <a href="#media" class="nav-item" data-section="media"><i class="fas fa-photo-film"></i><span>媒体</span></a>
+            <a href="#projects" class="nav-item" data-section="projects"><i class="fas fa-box-open"></i><span>开源项目</span></a>
+            <a href="#messages" class="nav-item" data-section="messages"><i class="fas fa-envelope"></i><span>留言</span><span class="badge" id="unreadBadge">0</span></a>
+            <a href="#settings" class="nav-item" data-section="settings"><i class="fas fa-cog"></i><span>设置</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="../index.html" class="btn-back"><i class="fas fa-home"></i><span>返回首页</span></a>
+            <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>退出</span></button>
+        </div>
+    </aside>
+
+    <button class="mobile-menu-btn glass" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+
+    <main class="main-content">
+        <header class="top-bar glass">
+            <div class="top-bar-left"><h1 id="pageTitle">首屏</h1></div>
+            <div class="top-bar-right">
+                <button class="theme-toggle" id="themeToggle" title="切换主题" aria-label="切换主题">
+                    <i class="fas fa-sun"></i><i class="fas fa-moon"></i>
+                </button>
+                <div class="user-info">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="头像" class="user-avatar" id="adminAvatar">
+                    <span id="adminName">huiyin</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <section class="admin-section active" id="section-hero">
+                <div class="section-header"><h2><i class="fas fa-star"></i> 首屏设置</h2><p>配置网站第一屏展示内容</p></div>
+                <div class="card glass">
+                    <form id="heroForm" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group"><label for="heroName">站点名称</label><input type="text" id="heroNameInput"></div>
+                            <div class="form-group"><label for="heroTitle">主标题</label><input type="text" id="heroTitleInput"></div>
+                        </div>
+                        <div class="form-group"><label for="heroDescInput">简介</label><textarea id="heroDescInput" rows="3"></textarea></div>
+                        <div class="form-group"><label for="heroBannerInput">封面图链接</label><input type="url" id="heroBannerInput"></div>
+                        <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> 保存</button></div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="admin-section" id="section-intro">
+                <div class="section-header"><h2><i class="fas fa-book"></i> 介绍内容</h2><p>编辑服务器介绍和基本信息</p></div>
+                <div class="card glass">
+                    <form id="introForm" class="admin-form">
+                        <div class="form-group"><label for="introTitleInput">介绍标题</label><input type="text" id="introTitleInput"></div>
+                        <div class="form-group"><label>介绍段落</label><div id="introParagraphs" class="paragraph-list"></div><button type="button" class="btn btn-secondary btn-small" id="addIntroParagraph"><i class="fas fa-plus"></i> 添加段落</button></div>
+                        <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> 保存</button></div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="admin-section" id="section-players">
+                <div class="section-header"><h2><i class="fas fa-users"></i> 玩家展示</h2><p>管理服务器玩家卡片</p></div>
+                <div class="card glass">
+                    <div class="list-header"><h3>玩家列表</h3><button class="btn btn-primary btn-small" id="addPlayerBtn"><i class="fas fa-plus"></i> 添加玩家</button></div>
+                    <div class="items-list" id="playersList"></div>
+                </div>
+            </section>
+
+            <section class="admin-section" id="section-media">
+                <div class="section-header"><h2><i class="fas fa-photo-film"></i> 媒体墙</h2><p>管理宣传照片和视频展示</p></div>
+                <div class="card glass">
+                    <div class="list-header"><h3>宣传照片</h3><button class="btn btn-primary btn-small" id="addPhotoBtn"><i class="fas fa-plus"></i> 添加照片</button></div>
+                    <div class="items-list" id="photoList"></div>
+                </div>
+                <div class="card glass">
+                    <div class="list-header"><h3>视频展示</h3><button class="btn btn-primary btn-small" id="addVideoBtn"><i class="fas fa-plus"></i> 添加视频</button></div>
+                    <div class="items-list" id="videoList"></div>
+                </div>
+            </section>
+
+            <section class="admin-section" id="section-projects">
+                <div class="section-header"><h2><i class="fas fa-box-open"></i> 开源项目</h2><p>管理开源链接、演示链接和标签</p></div>
+                <div class="card glass">
+                    <div class="list-header"><h3>项目列表</h3><button class="btn btn-primary btn-small" id="addProjectBtn"><i class="fas fa-plus"></i> 添加项目</button></div>
+                    <div class="items-list" id="projectsList"></div>
+                </div>
+            </section>
+
+            <section class="admin-section" id="section-messages">
+                <div class="section-header"><h2><i class="fas fa-envelope"></i> 留言管理</h2><p>查看游客留言</p></div>
+                <div class="card glass">
+                    <div class="list-header"><h3>留言列表</h3><span class="message-count" id="messageCount">共 0 条留言</span></div>
+                    <div class="messages-list" id="messagesList"></div>
+                    <div class="empty-state" id="emptyMessages"><i class="fas fa-inbox"></i><p>暂无留言</p></div>
+                </div>
+            </section>
+
+            <section class="admin-section" id="section-settings">
+                <div class="section-header"><h2><i class="fas fa-cog"></i> 设置</h2><p>修改主题与账号信息</p></div>
+                <div class="card glass">
+                    <form id="settingsForm" class="admin-form">
+                        <div class="settings-group">
+                            <h3><i class="fas fa-palette"></i> 主题</h3>
+                            <div class="form-group">
+                                <div class="radio-group">
+                                    <label class="radio-item"><input type="radio" name="themeMode" value="dark"><span class="radio-label"><i class="fas fa-moon"></i> 深色</span></label>
+                                    <label class="radio-item"><input type="radio" name="themeMode" value="light"><span class="radio-label"><i class="fas fa-sun"></i> 浅色</span></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-group">
+                            <h3><i class="fas fa-key"></i> 账号安全</h3>
+                            <div class="form-row">
+                                <div class="form-group"><label for="newUsername">新用户名</label><input type="text" id="newUsername" placeholder="留空则不修改"></div>
+                                <div class="form-group"><label for="newPassword">新密码</label><input type="password" id="newPassword" placeholder="留空则不修改"></div>
+                            </div>
+                            <div class="form-group"><label for="currentPassword">当前密码 <span class="required">*</span></label><input type="password" id="currentPassword" required></div>
+                            <div class="form-actions"><button type="button" class="btn btn-primary" id="updateAuthBtn"><i class="fas fa-shield-alt"></i> 更新账号</button></div>
+                        </div>
+                        <div class="settings-group">
+                            <h3><i class="fas fa-database"></i> 数据</h3>
+                            <div class="data-actions">
+                                <button type="button" class="btn btn-secondary" id="exportData"><i class="fas fa-download"></i> 导出</button>
+                                <label class="btn btn-secondary"><i class="fas fa-upload"></i> 导入<input type="file" id="importData" accept=".json" hidden></label>
+                                <button type="button" class="btn btn-danger" id="resetData"><i class="fas fa-trash-alt"></i> 重置</button>
+                            </div>
+                        </div>
+                        <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> 保存设置</button></div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal glass" id="modal">
+            <div class="modal-header"><h3 id="modalTitle">标题</h3><button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button></div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../js/data.js" defer></script>
+    <script src="../js/admin.js" defer></script>
+</body>
+</html>

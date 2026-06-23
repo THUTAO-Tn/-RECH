@@ -1,0 +1,121 @@
+{
+  "hero": {
+    "title": "RECH服务器",
+    "subtitle": "生存、建筑、冒险，围绕社区一起生长的服务器。",
+    "description": "这里是给朋友、建筑党和冒险党准备的 Minecraft 社区服务器。我们保留原版生存的节奏，也欢迎大规模建造、活动服和作品展示。",
+    "stats": [
+      {
+        "label": "版本",
+        "value": "1.21.x"
+      },
+      {
+        "label": "模式",
+        "value": "Survival / Community"
+      },
+      {
+        "label": "在线",
+        "value": "24/7"
+      }
+    ],
+    "bannerImage": "https://img.youtube.com/vi/MmB9b5njVbA/hqdefault.jpg"
+  },
+  "intro": {
+    "title": "服务器介绍",
+    "paragraphs": [
+      "我们希望它像一个长期经营的小世界，而不是一次性开荒服。",
+      "玩家可以自由建造、组队探索、参与活动，也可以把自己的作品放到展示区。",
+      "如果你喜欢稳定、慢节奏、能一直回来看看变化的 Minecraft 社区，这里就是。"
+    ],
+    "details": [
+      {
+        "label": "服务器名",
+        "value": "Huiyin"
+      },
+      {
+        "label": "开放方向",
+        "value": "生存 / 建筑 / 活动"
+      },
+      {
+        "label": "访问地址",
+        "value": "play.huiyin.fun"
+      },
+      {
+        "label": "语音/群组",
+        "value": "由管理后台配置"
+      }
+    ]
+  },
+  "players": [
+    {
+      "name": "Huiyin",
+      "role": "服主",
+      "bio": "负责规则、活动和整体方向。",
+      "skin": "Huiyin",
+      "badge": "Owner"
+    }
+  ],
+  "media": {
+    "photos": [
+      {
+        "title": "主城夜景",
+        "caption": "灯光与街区会随着活动持续更新。",
+        "src": "https://img.youtube.com/vi/Rla3FUlxJdE/hqdefault.jpg"
+      },
+      {
+        "title": "出生点广场",
+        "caption": "新人落地就能看到的第一个区域。",
+        "src": "https://img.youtube.com/vi/jLuJbSjo7NA/hqdefault.jpg"
+      },
+      {
+        "title": "远征地图",
+        "caption": "每次开荒都会留下新的地形故事。",
+        "src": "https://img.youtube.com/vi/wJO_vIDZn-I/hqdefault.jpg"
+      },
+      {
+        "title": "活动现场",
+        "caption": "社区活动和合作建造会放进相册。",
+        "src": "https://img.youtube.com/vi/MmB9b5njVbA/hqdefault.jpg"
+      }
+    ],
+    "videos": [
+      {
+        "title": "官方预告",
+        "src": "https://www.youtube.com/embed/MmB9b5njVbA",
+        "poster": "https://img.youtube.com/vi/MmB9b5njVbA/hqdefault.jpg"
+      },
+      {
+        "title": "电影预告",
+        "src": "https://www.youtube.com/embed/wJO_vIDZn-I",
+        "poster": "https://img.youtube.com/vi/wJO_vIDZn-I/hqdefault.jpg"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "",
+      "description": "",
+      "repoUrl": "",
+      "demoUrl": "",
+      "tags": []
+    }
+  ],
+  "messages": [
+    {
+      "id": "1782147360917911",
+      "name": "访客",
+      "email": "",
+      "message": "11号楼22",
+      "ip": "127.0.0.1",
+      "read": true,
+      "date": "2026-06-22T16:56:00Z"
+    }
+  ],
+  "settings": {
+    "theme": "dark",
+    "accent": "emerald",
+    "autoThemeLight": "06:00",
+    "autoThemeDark": "18:00",
+    "motion": true
+  },
+  "updated_at": "2026-06-23 00:44:08"
+}
